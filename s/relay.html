@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>relay</title>
+<script>
+// Temporary: hands screenshot files to the App Store Connect page that embeds this frame.
+const files = (new URLSearchParams(location.search).get('f') || '').split(',').filter(Boolean);
+(async () => {
+  for (const name of files) {
+    const r = await fetch('shots/' + name, { cache: 'no-store' });
+    const buf = await r.arrayBuffer();
+    parent.postMessage({ name, buf, ok: r.ok }, 'https://appstoreconnect.apple.com', [buf]);
+  }
+  parent.postMessage({ done: true, count: files.length }, 'https://appstoreconnect.apple.com');
+})();
+</script>
